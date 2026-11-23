@@ -40,14 +40,19 @@
 
       # Get current username (requires --impure flag)
       username = builtins.getEnv "USER";
+
+      # Profiles — switch with: home-manager switch --impure --flake .#<profile>
+      mkHome = profile: home-manager.lib.homeManagerConfiguration {
+        inherit pkgs;
+        extraSpecialArgs = { inherit username; inherit profile; };
+        modules = [ ./home.nix ];
+      };
     in
     {
-      # Single default config — works on any machine with --impure
-      # Usage: home-manager switch --impure --flake .#default
-      homeConfigurations.default = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-        extraSpecialArgs = { inherit username; };
-        modules = [ ./home.nix ];
+      homeConfigurations = {
+        default = mkHome "personal";
+        personal = mkHome "personal";
+        work = mkHome "work";
       };
 
       # Packages output for nix build

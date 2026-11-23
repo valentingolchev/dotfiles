@@ -103,7 +103,7 @@ step2_install_home_manager() {
 # Step 3: Install packages via home-manager
 # ============================================================================
 step3_install_packages() {
-  log_info "Step 3/5: Packages (home-manager)"
+  log_info "Step 3/5: Packages (home-manager, profile: $PROFILE)"
 
   if [ ! -f flake.nix ]; then
     log_err "flake.nix not found in $SCRIPT_DIR"
@@ -111,18 +111,21 @@ step3_install_packages() {
   fi
 
   if command -v home-manager >/dev/null 2>&1; then
-    log_info "Running: home-manager switch --impure --flake .#default"
-    if ! home-manager switch --impure --flake .#default; then
+    log_info "Running: home-manager switch --impure --flake .#$PROFILE"
+    if ! home-manager switch --impure --flake ".#$PROFILE"; then
       log_err "home-manager switch failed"
       exit 1
     fi
   else
     log_info "Bootstrapping home-manager and applying config..."
-    if ! nix run github:nix-community/home-manager -- switch --impure --flake .#default; then
+    if ! nix run github:nix-community/home-manager -- switch --impure --flake ".#$PROFILE"; then
       log_err "home-manager bootstrap failed"
       exit 1
     fi
   fi
+
+  # drop cached binary paths so later steps resolve the new profile
+  hash -r 2>/dev/null || true
 
   log_ok "Packages installed"
 }
@@ -267,6 +270,35 @@ main() {
   echo "=== Dotfiles Setup ==="
   echo ""
 
+  # Profile selection (personal|work) — arg --profile <name> skips the prompt
+  PROFILE=""
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      --profile) PROFILE="$2"; shift 2 ;;
+      *) shift ;;
+    esac
+  done
+  if [ -z "$PROFILE" ]; then
+    if [ -t 0 ]; then
+      echo "Select home-manager profile:"
+      echo "  1) personal"
+      echo "  2) work"
+      read -r -p "Choice [1]: " choice
+      case "${choice:-1}" in
+        2|work) PROFILE="work" ;;
+        *) PROFILE="personal" ;;
+      esac
+    else
+      PROFILE="personal"  # non-interactive: default
+    fi
+  fi
+  case "$PROFILE" in
+    personal|work) ;;
+    *) log_err "unknown profile: $PROFILE (expected personal|work)"; exit 1 ;;
+  esac
+  log_info "Profile: $PROFILE"
+  echo ""
+
   step1_install_nix
   echo ""
 
@@ -291,13 +323,13 @@ main() {
 # Handle --help
 if [ "${1:-}" = "--help" ] || [ "${1:-}" = "-h" ]; then
   cat <<'EOF'
-Usage: ./setup.sh
+Usage: ./setup.sh [--profile personal|work]
 
 Sets up dotfiles in 6 steps (each step checks if needed):
   1. Install Nix (if not installed)
   1b. /etc/nix/nix.conf: experimental-features flakes + trusted-users (sudo)
   2. Check home-manager (bootstrapped in step 3 if needed)
-  3. Install packages via home-manager (home.nix)
+  3. Install packages via home-manager (home.nix, profile personal|work — prompted if not given)
   4. Fix shell symlink (Nix zsh → /usr/bin/zsh)
   5. Stow dotfiles based on installed packages
 

@@ -54,6 +54,6 @@ fi
 [[ -s "$ZSH_CONFIG_PATH/prompt.zsh" ]] && source "$ZSH_CONFIG_PATH/prompt.zsh"
 
 # opencode
-export PATH=/home/valgo/.opencode/bin:$PATH
+export PATH="$HOME/.opencode/bin:$PATH"
 
 . "$HOME/.local/share/../bin/env"

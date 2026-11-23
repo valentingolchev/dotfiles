@@ -22,9 +22,10 @@ local function create_floating_window(opts)
 
   local width = opts.width or math.floor(vim.o.columns * 0.8)
   local height = opts.height or math.floor(vim.o.lines * 0.8)
-  -- Calculate the position to center the window
-  local col = math.floor((vim.o.columns - width) / 2)
-  local row = math.floor((vim.o.lines - height) / 2)
+  -- Center the window including its 1-cell border frame, otherwise the
+  -- border pushes the visible box down/right (bigger gap at top/left)
+  local col = math.floor((vim.o.columns - (width + 2)) / 2)
+  local row = math.floor((vim.o.lines - (height + 2)) / 2)
   -- Define window configuration
   local win_config = {
     relative = 'editor',

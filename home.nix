@@ -105,6 +105,12 @@
     nerd-fonts.fira-mono
     nerd-fonts.jetbrains-mono
 
+    # System monitoring
+    btop
+
+    # Containers
+    lazydocker
+
     # Diagram rendering (nvim mermaid via mmdc)
     mermaid-cli
     chromium # mmdc/puppeteer browser (path via PUPPETEER_EXECUTABLE_PATH below)
@@ -132,12 +138,8 @@
     # Wayland tools
     wl-clipboard
 
-    # System monitoring
-    btop
-
     # Containers
     docker
-    lazydocker
     podman-tui
 
     # Documentation
@@ -147,8 +149,6 @@
   ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
     # macOS tools
     ruby
-
-    #containers
   ];
 
   # Fontconfig picks up ~/.nix-profile fonts on Linux

@@ -476,6 +476,11 @@ vim.api.nvim_create_autocmd('User', {
       { '<leader>s', desc = '[S]earch' },
       { '<leader>w', desc = '[W]orkspace' },
       { '<leader>t', desc = '[T]oggle' },
+      { '<leader>tt', '<cmd>TestNearest<CR>', desc = '[T]est nearest' },
+      { '<leader>tf', '<cmd>TestFile<CR>', desc = '[T]est file' },
+      { '<leader>ts', '<cmd>TestSuite<CR>', desc = '[T]est suite' },
+      { '<leader>tl', '<cmd>TestLast<CR>', desc = '[T]est last' },
+      { '<leader>tv', '<cmd>TestVisit<CR>', desc = '[T]est visit' },
       {
         mode = { 'v' },
         { '<leader>h', desc = 'Git [H]unk' },

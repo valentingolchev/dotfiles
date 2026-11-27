@@ -118,13 +118,7 @@ map('n', '<leader>un', function() Snacks.notifier.show_history() end, { desc = '
 map('n', '<leader>z', function() Snacks.zen() end, { desc = 'Zen Mode' })
 map('n', '<leader>Z', function() Snacks.zen.zoom() end, { desc = 'Zoom' })
 
--- Images / Mermaid
-map('n', '<leader>im', function()
-  vim.g.mermaid_unsandboxed = true
-  Snacks.notify('Rendering images', { title = 'Markdown' })
-  -- Real buffer number: snacks looks up windows by it, and 0 matches none.
-  Snacks.image.doc.attach(vim.api.nvim_get_current_buf())
-end, { desc = 'Render images and mermaid in buffer' })
+-- Images render via snacks.image (markdown itself via render-markdown.nvim)
 
 -- [[ Trouble ]]
 -- Moved from lua/user/plugins/trouble.lua (`keys` block); plugin spec keeps

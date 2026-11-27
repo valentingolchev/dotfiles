@@ -111,9 +111,7 @@
     # Containers
     lazydocker
 
-    # Diagram rendering (nvim mermaid via mmdc)
-    mermaid-cli
-    chromium # mmdc/puppeteer browser (path via PUPPETEER_EXECUTABLE_PATH below)
+    # markdown rendering in nvim via render-markdown.nvim (no mmdc/chromium needed)
   ]
   ++ lib.optionals (profile == "personal") [
     # Password managers (bitwarden lives in ./modules/bitwarden)
@@ -179,8 +177,6 @@
       then "${pkgs.nix-ld}/libexec/nix-ld"
       else "${pkgs.nix-ld}/bin/nix-ld";
     NIX_LD_LIBRARY_PATH = "/lib64:/usr/lib64";
-    # mmdc/mermaid rendering: puppeteer resolves this per device (no hardcoded path in dotfiles)
-    PUPPETEER_EXECUTABLE_PATH = "${pkgs.chromium}/bin/chromium";
   };
 
   # Session PATH

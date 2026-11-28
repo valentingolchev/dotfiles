@@ -211,6 +211,10 @@
     source = ./files/pdf-to-text.sh;
     executable = true;
   };
+  home.file.".local/bin/pwa-desktop.sh" = {
+    source = ./files/bin/pwa-desktop.sh;
+    executable = true;
+  };
   # Home Manager state version (update when upgrading home-manager)
   home.stateVersion = "25.05";
 }

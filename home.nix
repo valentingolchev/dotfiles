@@ -211,7 +211,7 @@
     source = ./files/pdf-to-text.sh;
     executable = true;
   };
-  home.file.".local/bin/pwa-desktop.sh" = {
+  home.file.".local/bin/save-web-app" = {
     source = ./files/bin/pwa-desktop.sh;
     executable = true;
   };

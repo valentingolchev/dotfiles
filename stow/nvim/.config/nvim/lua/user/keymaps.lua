@@ -83,6 +83,7 @@ map('n', '<space><space>x', '<cmd>source %<CR>', { desc = 'Source the current bu
 
 -- Files / Grep
 map('n', '<leader>sf', function() Snacks.picker.files() end, { desc = '[S]earch [F]iles' })
+map('n', '<leader>sF', function() Snacks.picker.files { hidden = true } end, { desc = '[S]earch [F]iles incl. hidden/dotfiles' })
 map('n', '<leader>sg', function() Snacks.picker.grep() end, { desc = '[S]earch [G]rep' })
 map('n', '<leader>sw', function() Snacks.picker.grep_word() end, { desc = '[S]earch Grep [W]ord' })
 map('n', '<leader>sb', function() Snacks.picker.buffers() end, { desc = '[S]earch [B]uffers' })
